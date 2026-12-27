@@ -2,14 +2,6 @@ import styles from "./Cart.module.css";
 import shoppingCart from "./../../assets/shoppingCart.svg";
 import { useState } from "react";
 
-/**
- * EXERCISE
- * Make the drop-down show onClick of the Cart
- * Make the dropdown disappear onMouseLeave of the drop-down itself
- * Make the dropdown disappear when Clear the Cart
- * Show a message of "Empty Cart" when selectedItems.length === 0
- */
-
 const Cart = ({ selectedItems, onClear }) => {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
@@ -25,7 +17,8 @@ const Cart = ({ selectedItems, onClear }) => {
       {isCartOpen && (
         <div
           className={styles.dropDown}
-          onMouseLeave={handleToggleCartVisibility}
+          onMouseLeave={() => setIsCartOpen(false)}
+          onClick={(e) => e.stopPropagation()}
         >
           {selectedItems.length > 0 ? (
             <>
@@ -34,12 +27,18 @@ const Cart = ({ selectedItems, onClear }) => {
                   <li key={index}>{item}</li>
                 ))}
               </ul>
-              <button onClick={onClear} className={styles.clearButton}>
+              <button
+                onClick={() => {
+                  onClear();
+                  setIsCartOpen(false);
+                }}
+                className={styles.clearButton}
+              >
                 CLEAR
               </button>
             </>
           ) : (
-            <>Nothing is selected yet :/</>
+            <>Empty Cart</>
           )}
         </div>
       )}
