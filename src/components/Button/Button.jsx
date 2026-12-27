@@ -8,7 +8,10 @@ const Button = ({ isSelected, name, onClick, children }) => {
   }
 
   return (
-    <button className={buttonStyles.join(" ")} onClick={() => onClick(name)}>
+    <button
+      className={buttonStyles.join(" ")}
+      onClick={() => onClick && onClick(name)}
+    >
       {children}
     </button>
   );
